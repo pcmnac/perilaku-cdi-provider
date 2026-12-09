@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # prilaku 0.1.0 is not on Maven Central yet, so it is built from source and installed into the
+      # runner's local repository first. TODO(owner): once prilaku is merged and released, point `ref`
+      # at master (or at the release tag) and, after it is on Maven Central, delete these two steps.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: pcmnac/prilaku
+          ref: chore/reference-standard
+          path: prilaku-src
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: ./mvnw -B -ntp -DskipTests -Dspotless.check.skip=true -Dspotbugs.skip=true install
+        working-directory: prilaku-src
+      # enforcer rules, compile, tests, jar, Spotless check and SpotBugs. The wrapper verifies the
+      # Maven distribution and its own jar against the checksums in .mvn/wrapper/maven-wrapper.properties.
+      - run: ./mvnw -B -ntp verify
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
