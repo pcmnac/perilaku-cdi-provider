@@ -1,2 +1,109 @@
 # prilaku-cdi-provider
-CDI based instance provider for prilaku
+
+A CDI based instance provider for [prilaku](https://github.com/pcmnac/prilaku).
+
+Prilaku creates behavior instances through an `InstanceProvider`; by default it calls the public no-argument constructor.
+This module registers `CdiInstanceProvider`, which asks the CDI container (`CDI.current().select(type).get()`) instead, so
+behavior implementations can use CDI injection (`@Inject`, producers, qualifiers) next to the `@Domain` field that prilaku fills in.
+
+[![CI](https://github.com/pcmnac/prilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/prilaku-cdi-provider/actions/workflows/ci.yml)
+
+## Requirements
+
+- Java 21 or newer.
+- A CDI 1.1+ container with the `javax.enterprise` namespace available at runtime (the test suite uses Weld SE 3.1.9). The
+  `jakarta.*` namespace (CDI 4+) is not supported.
+- `prilaku` 0.1.0.
+- Maven is not needed: use the wrapper (`./mvnw`).
+
+## Install
+
+No version has been published to Maven Central or any other registry. The coordinates are:
+
+```xml
+<dependency>
+  <groupId>com.github.pcmnac</groupId>
+  <artifactId>prilaku-cdi-provider</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+Until releases exist, install both projects into your local Maven repository, **`prilaku` first** (this module depends on it):
+
+```sh
+git clone https://github.com/pcmnac/prilaku.git && (cd prilaku && ./mvnw -B -ntp install)
+git clone https://github.com/pcmnac/prilaku-cdi-provider.git && (cd prilaku-cdi-provider && ./mvnw -B -ntp install)
+```
+
+## Usage
+
+Add the dependency; there is no code to write. The jar contains
+`META-INF/services/com.github.pcmnac.prilaku.provider.InstanceProvider`, so prilaku finds the provider through
+`java.util.ServiceLoader` and uses it instead of `DefaultInstanceProvider`. Behaviors are then CDI beans:
+
+```java
+import static com.github.pcmnac.prilaku.Pku.$;
+
+@Behavior
+public interface Printer {
+  void print();
+}
+
+@BehaviorOf(Account.class)
+public class ConsoleAccountPrinter implements Printer {
+  @Domain private Account account;          // filled in by prilaku
+  @Inject @Log private Logger log;          // filled in by CDI
+
+  @Override
+  public void print() {
+    log.info("Account: {}", account.number);
+  }
+}
+
+// in a running CDI container (for example Weld SE):
+Pku.registerAnnotated("com.example");
+$(account).get(Printer.class).print();
+```
+
+`CDI.current()` needs a started container, so create it before the first `$(...).get(...)`. Behavior classes must be
+discoverable beans (`beans.xml`). A new instance is requested from the container on every call, so use the dependent scope
+(the default), because prilaku injects the domain object into the instance it gets back.
+
+A complete, runnable setup is in `src/test/java/com/github/pcmnac/prilaku/CdiInstanceProviderTest.java`.
+
+## Build
+
+```sh
+./mvnw -B -ntp verify
+```
+
+This needs `prilaku` 0.1.0 in the local Maven repository (see Install). `verify` runs the enforcer rules, compiles with
+`-Xlint:all`, runs the JUnit 5 tests on a Weld SE container, checks formatting (Spotless with google-java-format) and runs
+SpotBugs. Format the sources with `./mvnw spotless:apply`.
+
+## Relation to prilaku and release order
+
+1. Merge and release `prilaku` 0.1.0 (nothing is published yet).
+2. Then release this module. Until `prilaku` is on Maven Central, CI here checks out `pcmnac/prilaku` at `master`,
+   installs it into the runner's local repository and builds against it; point that `ref` at the release tag once it
+   exists, and delete the extra steps once `prilaku` is on Maven Central.
+
+## Supply-chain protections
+
+- Every dependency and plugin has an exact version (no ranges, `SNAPSHOT`, `LATEST` or `RELEASE`); `maven-enforcer-plugin`
+  fails the build on dynamic versions, plugins without a version and dependency convergence problems.
+- The Maven wrapper pins Maven 3.9.15 and checks the distribution (`distributionSha256Sum`) and the wrapper jar
+  (`wrapperSha256Sum`).
+- The jar is built reproducibly (`project.build.outputTimestamp`).
+- CI pins every GitHub Action by commit SHA, runs with read-only permissions, and has CodeQL and dependency review on pull
+  requests. Dependabot (Maven and GitHub Actions, weekly, 3-day cooldown) proposes the updates; it cannot resolve the
+  unpublished `prilaku` coordinates, so expect it to skip that one until it is on Maven Central.
+- Nothing is published or deployed by the workflows.
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE).
