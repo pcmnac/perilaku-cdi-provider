@@ -84,9 +84,9 @@ SpotBugs. Format the sources with `./mvnw spotless:apply`.
 ## Relation to prilaku and release order
 
 1. Merge and release `prilaku` 0.1.0 (nothing is published yet).
-2. Then release this module. Until `prilaku` is merged, CI here checks out `pcmnac/prilaku` at branch
-   `chore/reference-standard`, installs it into the runner's local repository and builds against it; switch that `ref` to
-   `master` (or the release tag) after the merge, and delete the extra steps once `prilaku` is on Maven Central.
+2. Then release this module. Until `prilaku` is on Maven Central, CI here checks out `pcmnac/prilaku` at `master`,
+   installs it into the runner's local repository and builds against it; point that `ref` at the release tag once it
+   exists, and delete the extra steps once `prilaku` is on Maven Central.
 
 ## Supply-chain protections
 
