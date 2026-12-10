@@ -100,6 +100,10 @@ SpotBugs. Format the sources with `./mvnw spotless:apply`.
   unpublished `prilaku` coordinates, so expect it to skip that one until it is on Maven Central.
 - Nothing is published or deployed by the workflows.
 
+## Documentation
+
+[AGENTS.md](AGENTS.md) (for coding agents), [docs/adr](docs/adr/README.md) (decisions), [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Security
 
 See [SECURITY.md](SECURITY.md).
