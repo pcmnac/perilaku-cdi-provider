@@ -4,7 +4,7 @@
 - Date: 2026-12-09
 
 ## Context
-This module depends on `com.github.pcmnac:perilaku:0.1.0`, which is not on Maven Central (nothing is published under that group).
+This module depends on `io.github.pcmnac:perilaku:0.1.0`, which is not on Maven Central (nothing is published under that group).
 Dependabot cannot resolve the coordinates and skips that dependency.
 
 ## Decision

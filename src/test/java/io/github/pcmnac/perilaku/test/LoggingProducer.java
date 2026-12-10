@@ -1,4 +1,4 @@
-package com.github.pcmnac.perilaku.test;
+package io.github.pcmnac.perilaku.test;
 
 import jakarta.enterprise.inject.Produces;
 import jakarta.enterprise.inject.spi.InjectionPoint;
