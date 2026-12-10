@@ -1,7 +1,7 @@
 # Contributing
 
 ## Setup
-JDK 21 or newer. Use the Maven wrapper (`./mvnw`). This module needs `perilaku` 0.1.0 in your local Maven repository:
+JDK 17 or newer (CI runs 17 and 21). Use the Maven wrapper (`./mvnw`). This module needs `perilaku` 0.2.0 in your local Maven repository:
 
 ```sh
 git clone https://github.com/pcmnac/perilaku.git && (cd perilaku && ./mvnw -B -ntp install)

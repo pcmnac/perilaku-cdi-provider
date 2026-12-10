@@ -1,4 +1,4 @@
-package com.github.pcmnac.perilaku.provider;
+package io.github.pcmnac.perilaku.provider;
 
 import jakarta.enterprise.inject.spi.CDI;
 

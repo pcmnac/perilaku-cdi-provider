@@ -12,7 +12,7 @@ behavior implementations can use CDI injection (`@Inject`, producers, qualifiers
 
 ## Requirements
 
-- Java 21 or newer.
+- Java 17 or newer.
 - A CDI 4.x container (`jakarta.enterprise` namespace); the test suite uses Weld SE 6.0.4. The old `javax.*` namespace
   (CDI 2.0 and earlier) is not supported since 0.2.0.
 - `perilaku` 0.2.0.
@@ -24,7 +24,7 @@ No version has been published to Maven Central or any other registry. The coordi
 
 ```xml
 <dependency>
-  <groupId>com.github.pcmnac</groupId>
+  <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku-cdi-provider</artifactId>
   <version>0.2.0</version>
 </dependency>
@@ -40,11 +40,11 @@ git clone https://github.com/pcmnac/perilaku-cdi-provider.git && (cd perilaku-cd
 ## Usage
 
 Add the dependency; there is no code to write. The jar contains
-`META-INF/services/com.github.pcmnac.perilaku.provider.InstanceProvider`, so perilaku finds the provider through
+`META-INF/services/io.github.pcmnac.perilaku.provider.InstanceProvider`, so perilaku finds the provider through
 `java.util.ServiceLoader` and uses it instead of `DefaultInstanceProvider`. Behaviors are then CDI beans:
 
 ```java
-import static com.github.pcmnac.perilaku.Perilaku.$;
+import static io.github.pcmnac.perilaku.Perilaku.$;
 
 @Behavior
 public interface Printer {
@@ -71,7 +71,22 @@ $(account).get(Printer.class).print();
 discoverable beans (`beans.xml`). A new instance is requested from the container on every call, so use the dependent scope
 (the default), because perilaku injects the domain object into the instance it gets back.
 
-A complete, runnable setup is in `src/test/java/com/github/pcmnac/perilaku/CdiInstanceProviderTest.java`.
+A complete, runnable setup is in `src/test/java/io/github/pcmnac/perilaku/CdiInstanceProviderTest.java`.
+
+## Automatic registration (CDI extension)
+
+With the module on the classpath, a CDI extension (`PerilakuExtension`) finds every `@BehaviorOf` class during bean discovery and
+produces a `BehaviorRegistry` bean that builds behaviors through CDI. No manual registration:
+
+```java
+@Inject BehaviorRegistry registry;
+
+String message = registry.get(customer, Welcome.class).message();
+```
+
+A behavior class without a scope annotation becomes `@Dependent`. A behavior with a normal scope (`@ApplicationScoped`,
+`@RequestScoped`, ...) fails deployment with a clear message, because the registry writes the domain object into the instance it
+receives and a normal-scoped bean is a shared proxy.
 
 ## Build
 

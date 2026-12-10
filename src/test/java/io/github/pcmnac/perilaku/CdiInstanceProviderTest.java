@@ -1,14 +1,15 @@
-package com.github.pcmnac.perilaku;
+package io.github.pcmnac.perilaku;
 
-import static com.github.pcmnac.perilaku.Perilaku.$;
+import static io.github.pcmnac.perilaku.Perilaku.$;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.github.pcmnac.perilaku.annotation.Behavior;
-import com.github.pcmnac.perilaku.annotation.BehaviorOf;
-import com.github.pcmnac.perilaku.annotation.Domain;
-import com.github.pcmnac.perilaku.provider.CdiInstanceProvider;
-import com.github.pcmnac.perilaku.provider.InstanceProvider;
-import com.github.pcmnac.perilaku.test.Log;
+import io.github.pcmnac.perilaku.annotation.Behavior;
+import io.github.pcmnac.perilaku.annotation.BehaviorOf;
+import io.github.pcmnac.perilaku.annotation.Domain;
+import io.github.pcmnac.perilaku.provider.CdiInstanceProvider;
+import io.github.pcmnac.perilaku.provider.InstanceProvider;
+import io.github.pcmnac.perilaku.test.Log;
+import io.github.pcmnac.perilaku.test.LoggingProducer;
 import jakarta.inject.Inject;
 import java.util.ServiceLoader;
 import org.jboss.weld.environment.se.Weld;
@@ -74,7 +75,11 @@ class CdiInstanceProviderTest {
 
   @BeforeAll
   static void startContainer() {
-    weld = new Weld();
+    weld =
+        new Weld()
+            .disableDiscovery()
+            .addBeanClasses(
+                ConsoleAccountPrinter.class, JsonAccountSerializer.class, LoggingProducer.class);
     container = weld.initialize();
     Perilaku.registerAll(
         ConsoleAccountPrinter.class,
