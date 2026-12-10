@@ -127,4 +127,4 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). See also the [Code of Conduct](CODE_OF_CONDUCT.md).
