@@ -1,0 +1,14 @@
+# Architecture decision records
+
+Short records of decisions that shape this repo. Format (MADR-lite): Title, Status, Context, Decision, Consequences.
+
+| ADR | Title |
+| --- | --- |
+| [0001](./0001-exact-versions-and-enforcer.md) | Exact versions, Maven enforcer and a checksummed wrapper |
+| [0002](./0002-keep-the-javax-cdi-namespace.md) | Keep the javax.enterprise namespace |
+| [0003](./0003-ci-builds-prilaku-from-source.md) | CI builds prilaku from source and scans with CodeQL |
+| [0004](./0004-tests-on-weld-se.md) | Test on a Weld SE container with JUnit 5 |
+
+## Adding one
+Copy the last file, use the next number and a short kebab-case name, set `Status` (`Proposed`, `Accepted`, `Superseded by NNNN`),
+date it, and add a row above. Do not rewrite an accepted ADR; write a new one that supersedes it.

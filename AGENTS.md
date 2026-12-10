@@ -1,0 +1,29 @@
+# AGENTS.md
+
+CDI-based `InstanceProvider` for `pcmnac/prilaku`: `CdiInstanceProvider` gets behavior instances from the CDI container
+(`CDI.current().select(type).get()`), so behaviors can use `@Inject`. Java 21 library, Maven, MIT. Not published to Maven Central.
+Depends on `com.github.pcmnac:prilaku:0.1.0`, which is not published either.
+
+## Layout
+- `src/main/java/com/github/pcmnac/prilaku/provider/CdiInstanceProvider.java` the whole provider.
+- `src/main/resources/META-INF/services/com.github.pcmnac.prilaku.provider.InstanceProvider` ServiceLoader registration.
+- `src/test/java/` JUnit 5 + AssertJ tests on a Weld SE container (`CdiInstanceProviderTest`, helpers in `test/`); `src/test/resources/META-INF/beans.xml`.
+- `.mvn/wrapper/` Maven wrapper with checksums. `.github/workflows/` CI (`ci.yml`) and CodeQL (`codeql.yml`). `docs/adr/` decisions.
+
+## Commands
+- Install `prilaku` first (JDK 21): `git clone https://github.com/pcmnac/prilaku.git && (cd prilaku && ./mvnw -B -ntp install)`
+- `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
+- `./mvnw spotless:apply` format sources (google-java-format)
+
+## Conventions
+- Every dependency and plugin has an exact version (properties in `pom.xml`). No ranges, `SNAPSHOT`, `LATEST` or `RELEASE`;
+  `maven-enforcer-plugin` fails the build on them, and on dependency convergence problems.
+- The Maven wrapper is pinned with `distributionSha256Sum` and `wrapperSha256Sum`; update them with the wrapper version.
+- The provider uses the `javax.enterprise` namespace (CDI 1.1+ containers). Do not move to `jakarta.*` without a new ADR.
+- CI checks out and installs `pcmnac/prilaku` from source first (see `ci.yml`); remove that once prilaku is on Maven Central.
+- GitHub Actions are pinned by full commit SHA with a `# vX.Y.Z` comment. Dependabot commits start with the `⬆️` prefix.
+
+## Do not
+- Loosen pins, skip the enforcer, Spotless or SpotBugs, or commit secrets.
+- Publish, tag or release from the workflows, or add deploy jobs.
+- Release this module before `prilaku`.
