@@ -1,21 +1,21 @@
-# prilaku-cdi-provider
+# perilaku-cdi-provider
 
-A CDI based instance provider for [prilaku](https://github.com/pcmnac/prilaku).
+A CDI based instance provider for [perilaku](https://github.com/pcmnac/perilaku).
 
-Prilaku creates behavior instances through an `InstanceProvider`; by default it calls the public no-argument constructor.
+Perilaku creates behavior instances through an `InstanceProvider`; by default it calls the public no-argument constructor.
 This module registers `CdiInstanceProvider`, which asks the CDI container (`CDI.current().select(type).get()`) instead, so
-behavior implementations can use CDI injection (`@Inject`, producers, qualifiers) next to the `@Domain` field that prilaku fills in.
+behavior implementations can use CDI injection (`@Inject`, producers, qualifiers) next to the `@Domain` field that perilaku fills in.
 
 > **Status: experiment.** Companion of an experimental library; no plans to publish it to Maven Central.
 
-[![CI](https://github.com/pcmnac/prilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/prilaku-cdi-provider/actions/workflows/ci.yml)
+[![CI](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml)
 
 ## Requirements
 
 - Java 21 or newer.
 - A CDI 4.x container (`jakarta.enterprise` namespace); the test suite uses Weld SE 6.0.4. The old `javax.*` namespace
   (CDI 2.0 and earlier) is not supported since 0.2.0.
-- `prilaku` 0.2.0.
+- `perilaku` 0.2.0.
 - Maven is not needed: use the wrapper (`./mvnw`).
 
 ## Install
@@ -25,26 +25,26 @@ No version has been published to Maven Central or any other registry. The coordi
 ```xml
 <dependency>
   <groupId>com.github.pcmnac</groupId>
-  <artifactId>prilaku-cdi-provider</artifactId>
+  <artifactId>perilaku-cdi-provider</artifactId>
   <version>0.2.0</version>
 </dependency>
 ```
 
-Until releases exist, install both projects into your local Maven repository, **`prilaku` first** (this module depends on it):
+Until releases exist, install both projects into your local Maven repository, **`perilaku` first** (this module depends on it):
 
 ```sh
-git clone https://github.com/pcmnac/prilaku.git && (cd prilaku && ./mvnw -B -ntp install)
-git clone https://github.com/pcmnac/prilaku-cdi-provider.git && (cd prilaku-cdi-provider && ./mvnw -B -ntp install)
+git clone https://github.com/pcmnac/perilaku.git && (cd perilaku && ./mvnw -B -ntp install)
+git clone https://github.com/pcmnac/perilaku-cdi-provider.git && (cd perilaku-cdi-provider && ./mvnw -B -ntp install)
 ```
 
 ## Usage
 
 Add the dependency; there is no code to write. The jar contains
-`META-INF/services/com.github.pcmnac.prilaku.provider.InstanceProvider`, so prilaku finds the provider through
+`META-INF/services/com.github.pcmnac.perilaku.provider.InstanceProvider`, so perilaku finds the provider through
 `java.util.ServiceLoader` and uses it instead of `DefaultInstanceProvider`. Behaviors are then CDI beans:
 
 ```java
-import static com.github.pcmnac.prilaku.Pku.$;
+import static com.github.pcmnac.perilaku.Perilaku.$;
 
 @Behavior
 public interface Printer {
@@ -53,7 +53,7 @@ public interface Printer {
 
 @BehaviorOf(Account.class)
 public class ConsoleAccountPrinter implements Printer {
-  @Domain private Account account;          // filled in by prilaku
+  @Domain private Account account;          // filled in by perilaku
   @Inject @Log private Logger log;          // filled in by CDI
 
   @Override
@@ -63,15 +63,15 @@ public class ConsoleAccountPrinter implements Printer {
 }
 
 // in a running CDI container (for example Weld SE):
-Pku.registerAnnotated("com.example");
+Perilaku.registerAnnotated("com.example");
 $(account).get(Printer.class).print();
 ```
 
 `CDI.current()` needs a started container, so create it before the first `$(...).get(...)`. Behavior classes must be
 discoverable beans (`beans.xml`). A new instance is requested from the container on every call, so use the dependent scope
-(the default), because prilaku injects the domain object into the instance it gets back.
+(the default), because perilaku injects the domain object into the instance it gets back.
 
-A complete, runnable setup is in `src/test/java/com/github/pcmnac/prilaku/CdiInstanceProviderTest.java`.
+A complete, runnable setup is in `src/test/java/com/github/pcmnac/perilaku/CdiInstanceProviderTest.java`.
 
 ## Build
 
@@ -79,16 +79,16 @@ A complete, runnable setup is in `src/test/java/com/github/pcmnac/prilaku/CdiIns
 ./mvnw -B -ntp verify
 ```
 
-This needs `prilaku` 0.2.0 in the local Maven repository (see Install). `verify` runs the enforcer rules, compiles with
+This needs `perilaku` 0.2.0 in the local Maven repository (see Install). `verify` runs the enforcer rules, compiles with
 `-Xlint:all`, runs the JUnit 5 tests on a Weld SE container, checks formatting (Spotless with google-java-format) and runs
 SpotBugs. Format the sources with `./mvnw spotless:apply`.
 
-## Relation to prilaku and release order
+## Relation to perilaku and release order
 
-1. Merge and release `prilaku` 0.2.0 (nothing is published yet).
-2. Then release this module. Until `prilaku` is on Maven Central, CI here checks out `pcmnac/prilaku` at `main`,
+1. Merge and release `perilaku` 0.2.0 (nothing is published yet).
+2. Then release this module. Until `perilaku` is on Maven Central, CI here checks out `pcmnac/perilaku` at `main`,
    installs it into the runner's local repository and builds against it; point that `ref` at the release tag once it
-   exists, and delete the extra steps once `prilaku` is on Maven Central.
+   exists, and delete the extra steps once `perilaku` is on Maven Central.
 
 ## Supply-chain protections
 
@@ -99,7 +99,7 @@ SpotBugs. Format the sources with `./mvnw spotless:apply`.
 - The jar is built reproducibly (`project.build.outputTimestamp`).
 - CI pins every GitHub Action by commit SHA, runs with read-only permissions, and has CodeQL and dependency review on pull
   requests. Dependabot (Maven and GitHub Actions, weekly, 3-day cooldown) proposes the updates; it cannot resolve the
-  unpublished `prilaku` coordinates, so expect it to skip that one until it is on Maven Central.
+  unpublished `perilaku` coordinates, so expect it to skip that one until it is on Maven Central.
 - Nothing is published or deployed by the workflows.
 
 ## Documentation

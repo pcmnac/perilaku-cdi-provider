@@ -4,13 +4,13 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.github.pcmnac</groupId>
-  <artifactId>prilaku-cdi-provider</artifactId>
+  <artifactId>perilaku-cdi-provider</artifactId>
   <version>0.2.0</version>
   <packaging>jar</packaging>
 
-  <name>Prilaku CDI provider</name>
-  <description>CDI based instance provider for prilaku</description>
-  <url>https://github.com/pcmnac/prilaku-cdi-provider</url>
+  <name>Perilaku CDI provider</name>
+  <description>CDI based instance provider for perilaku</description>
+  <url>https://github.com/pcmnac/perilaku-cdi-provider</url>
 
   <licenses>
     <license>
@@ -28,9 +28,9 @@
   </developers>
 
   <scm>
-    <connection>scm:git:https://github.com/pcmnac/prilaku-cdi-provider.git</connection>
-    <developerConnection>scm:git:ssh://git@github.com/pcmnac/prilaku-cdi-provider.git</developerConnection>
-    <url>https://github.com/pcmnac/prilaku-cdi-provider</url>
+    <connection>scm:git:https://github.com/pcmnac/perilaku-cdi-provider.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/pcmnac/perilaku-cdi-provider.git</developerConnection>
+    <url>https://github.com/pcmnac/perilaku-cdi-provider</url>
   </scm>
 
   <properties>
@@ -41,7 +41,7 @@
     <maven.compiler.release>21</maven.compiler.release>
 
     <!-- Dependencies -->
-    <prilaku.version>0.2.0</prilaku.version>
+    <perilaku.version>0.2.0</perilaku.version>
     <cdi-api.version>4.1.0</cdi-api.version>
     <junit.version>6.1.3</junit.version>
     <assertj.version>3.27.7</assertj.version>
@@ -80,8 +80,8 @@
   <dependencies>
     <dependency>
       <groupId>com.github.pcmnac</groupId>
-      <artifactId>prilaku</artifactId>
-      <version>${prilaku.version}</version>
+      <artifactId>perilaku</artifactId>
+      <version>${perilaku.version}</version>
     </dependency>
     <!-- jakarta.* namespace (CDI 4.1) -->
     <dependency>

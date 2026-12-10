@@ -1,14 +1,14 @@
-package com.github.pcmnac.prilaku;
+package com.github.pcmnac.perilaku;
 
-import static com.github.pcmnac.prilaku.Pku.$;
+import static com.github.pcmnac.perilaku.Perilaku.$;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.github.pcmnac.prilaku.annotation.Behavior;
-import com.github.pcmnac.prilaku.annotation.BehaviorOf;
-import com.github.pcmnac.prilaku.annotation.Domain;
-import com.github.pcmnac.prilaku.provider.CdiInstanceProvider;
-import com.github.pcmnac.prilaku.provider.InstanceProvider;
-import com.github.pcmnac.prilaku.test.Log;
+import com.github.pcmnac.perilaku.annotation.Behavior;
+import com.github.pcmnac.perilaku.annotation.BehaviorOf;
+import com.github.pcmnac.perilaku.annotation.Domain;
+import com.github.pcmnac.perilaku.provider.CdiInstanceProvider;
+import com.github.pcmnac.perilaku.provider.InstanceProvider;
+import com.github.pcmnac.perilaku.test.Log;
 import jakarta.inject.Inject;
 import java.util.ServiceLoader;
 import org.jboss.weld.environment.se.Weld;
@@ -76,7 +76,9 @@ class CdiInstanceProviderTest {
   static void startContainer() {
     weld = new Weld();
     container = weld.initialize();
-    Pku.registerAnnotated("com.github.pcmnac.prilaku");
+    Perilaku.registerAll(
+        ConsoleAccountPrinter.class,
+        JsonAccountSerializer.class); // no scanning: reflections is optional
   }
 
   @AfterAll
