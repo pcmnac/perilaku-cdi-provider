@@ -1,10 +1,10 @@
 # Contributing
 
 ## Setup
-JDK 21 or newer. Use the Maven wrapper (`./mvnw`). This module needs `prilaku` 0.1.0 in your local Maven repository:
+JDK 21 or newer. Use the Maven wrapper (`./mvnw`). This module needs `perilaku` 0.1.0 in your local Maven repository:
 
 ```sh
-git clone https://github.com/pcmnac/prilaku.git && (cd prilaku && ./mvnw -B -ntp install)
+git clone https://github.com/pcmnac/perilaku.git && (cd perilaku && ./mvnw -B -ntp install)
 ./mvnw -B -ntp verify    # enforcer, tests, Spotless check, SpotBugs: what CI runs
 ./mvnw spotless:apply    # fix formatting
 ```
@@ -20,7 +20,7 @@ Short imperative subject. Dependabot uses the `⬆️` prefix for dependency bum
 ## Dependencies
 - Exact versions only, in the `pom.xml` properties; the enforcer rejects ranges, `SNAPSHOT`, `LATEST` and `RELEASE`.
 - GitHub Actions are pinned by commit SHA with a version comment.
-- Release order: `prilaku` first, then this module.
+- Release order: `perilaku` first, then this module.
 
 ## Security
 Report vulnerabilities privately as described in [SECURITY.md](./SECURITY.md), not in public issues.

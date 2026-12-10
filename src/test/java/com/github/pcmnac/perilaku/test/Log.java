@@ -1,4 +1,4 @@
-package com.github.pcmnac.prilaku.test;
+package com.github.pcmnac.perilaku.test;
 
 import static java.lang.annotation.ElementType.*;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
