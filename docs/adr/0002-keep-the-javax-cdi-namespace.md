@@ -1,6 +1,6 @@
 # 0002: Keep the javax.enterprise namespace
 
-- Status: Accepted
+- Status: Superseded by 0005
 - Date: 2026-12-09
 
 ## Context

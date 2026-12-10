@@ -5,9 +5,10 @@ Short records of decisions that shape this repo. Format (MADR-lite): Title, Stat
 | ADR | Title |
 | --- | --- |
 | [0001](./0001-exact-versions-and-enforcer.md) | Exact versions, Maven enforcer and a checksummed wrapper |
-| [0002](./0002-keep-the-javax-cdi-namespace.md) | Keep the javax.enterprise namespace |
+| [0002](./0002-keep-the-javax-cdi-namespace.md) | Keep the javax.enterprise namespace (superseded by 0005) |
 | [0003](./0003-ci-builds-prilaku-from-source.md) | CI builds prilaku from source and scans with CodeQL |
 | [0004](./0004-tests-on-weld-se.md) | Test on a Weld SE container with JUnit 5 |
+| [0005](./0005-move-to-jakarta-cdi-4.md) | Move to the jakarta.enterprise namespace (CDI 4.1) |
 
 ## Adding one
 Copy the last file, use the next number and a short kebab-case name, set `Status` (`Proposed`, `Accepted`, `Superseded by NNNN`),

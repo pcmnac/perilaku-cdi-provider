@@ -5,7 +5,7 @@
 
   <groupId>com.github.pcmnac</groupId>
   <artifactId>prilaku-cdi-provider</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <packaging>jar</packaging>
 
   <name>Prilaku CDI provider</name>
@@ -41,11 +41,11 @@
     <maven.compiler.release>21</maven.compiler.release>
 
     <!-- Dependencies -->
-    <prilaku.version>0.1.0</prilaku.version>
-    <cdi-api.version>2.0.2</cdi-api.version>
+    <prilaku.version>0.2.0</prilaku.version>
+    <cdi-api.version>4.1.0</cdi-api.version>
     <junit.version>6.1.3</junit.version>
     <assertj.version>3.27.7</assertj.version>
-    <weld.version>3.1.9.Final</weld.version>
+    <weld.version>6.0.4.Final</weld.version>
     <slf4j.version>2.0.20</slf4j.version>
     <logback.version>1.6.8</logback.version>
 
@@ -83,7 +83,7 @@
       <artifactId>prilaku</artifactId>
       <version>${prilaku.version}</version>
     </dependency>
-    <!-- javax.* namespace (CDI 2.0), as in the original CDI 1.1 based provider. -->
+    <!-- jakarta.* namespace (CDI 4.1) -->
     <dependency>
       <groupId>jakarta.enterprise</groupId>
       <artifactId>jakarta.enterprise.cdi-api</artifactId>
