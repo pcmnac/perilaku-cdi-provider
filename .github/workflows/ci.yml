@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # prilaku 0.1.0 is not on Maven Central yet, so it is built from source and installed into the
+      # prilaku 0.2.0 is not on Maven Central yet, so it is built from source and installed into the
       # runner's local repository first. TODO(owner): once prilaku is on Maven Central, delete these steps
       # (or point `ref` at the release tag until then).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

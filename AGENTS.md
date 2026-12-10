@@ -2,7 +2,7 @@
 
 CDI-based `InstanceProvider` for `pcmnac/prilaku`: `CdiInstanceProvider` gets behavior instances from the CDI container
 (`CDI.current().select(type).get()`), so behaviors can use `@Inject`. Java 21 library, Maven, MIT. Not published to Maven Central.
-Depends on `com.github.pcmnac:prilaku:0.1.0`, which is not published either.
+Depends on `com.github.pcmnac:prilaku:0.2.0`, which is not published either.
 
 ## Layout
 - `src/main/java/com/github/pcmnac/prilaku/provider/CdiInstanceProvider.java` the whole provider.

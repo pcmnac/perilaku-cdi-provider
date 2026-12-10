@@ -1,6 +1,6 @@
 package com.github.pcmnac.prilaku.provider;
 
-import javax.enterprise.inject.spi.CDI;
+import jakarta.enterprise.inject.spi.CDI;
 
 public class CdiInstanceProvider implements InstanceProvider {
 

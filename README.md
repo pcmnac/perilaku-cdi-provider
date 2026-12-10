@@ -6,14 +6,16 @@ Prilaku creates behavior instances through an `InstanceProvider`; by default it 
 This module registers `CdiInstanceProvider`, which asks the CDI container (`CDI.current().select(type).get()`) instead, so
 behavior implementations can use CDI injection (`@Inject`, producers, qualifiers) next to the `@Domain` field that prilaku fills in.
 
+> **Status: experiment.** Companion of an experimental library; no plans to publish it to Maven Central.
+
 [![CI](https://github.com/pcmnac/prilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/prilaku-cdi-provider/actions/workflows/ci.yml)
 
 ## Requirements
 
 - Java 21 or newer.
-- A CDI 1.1+ container with the `javax.enterprise` namespace available at runtime (the test suite uses Weld SE 3.1.9). The
-  `jakarta.*` namespace (CDI 4+) is not supported.
-- `prilaku` 0.1.0.
+- A CDI 4.x container (`jakarta.enterprise` namespace); the test suite uses Weld SE 6.0.4. The old `javax.*` namespace
+  (CDI 2.0 and earlier) is not supported since 0.2.0.
+- `prilaku` 0.2.0.
 - Maven is not needed: use the wrapper (`./mvnw`).
 
 ## Install
@@ -24,7 +26,7 @@ No version has been published to Maven Central or any other registry. The coordi
 <dependency>
   <groupId>com.github.pcmnac</groupId>
   <artifactId>prilaku-cdi-provider</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -77,13 +79,13 @@ A complete, runnable setup is in `src/test/java/com/github/pcmnac/prilaku/CdiIns
 ./mvnw -B -ntp verify
 ```
 
-This needs `prilaku` 0.1.0 in the local Maven repository (see Install). `verify` runs the enforcer rules, compiles with
+This needs `prilaku` 0.2.0 in the local Maven repository (see Install). `verify` runs the enforcer rules, compiles with
 `-Xlint:all`, runs the JUnit 5 tests on a Weld SE container, checks formatting (Spotless with google-java-format) and runs
 SpotBugs. Format the sources with `./mvnw spotless:apply`.
 
 ## Relation to prilaku and release order
 
-1. Merge and release `prilaku` 0.1.0 (nothing is published yet).
+1. Merge and release `prilaku` 0.2.0 (nothing is published yet).
 2. Then release this module. Until `prilaku` is on Maven Central, CI here checks out `pcmnac/prilaku` at `main`,
    installs it into the runner's local repository and builds against it; point that `ref` at the release tag once it
    exists, and delete the extra steps once `prilaku` is on Maven Central.
