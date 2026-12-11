@@ -10,6 +10,7 @@ behavior implementations can use CDI injection (`@Inject`, producers, qualifiers
 > still change before 1.0.
 
 [![CI](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.pcmnac/perilaku-cdi-provider)](https://central.sonatype.com/artifact/io.github.pcmnac/perilaku-cdi-provider)
 
 ## Requirements
 
