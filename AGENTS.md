@@ -1,7 +1,7 @@
 # AGENTS.md
 
 CDI-based `InstanceProvider` for `pcmnac/perilaku`: `CdiInstanceProvider` gets behavior instances from the CDI container
-(`CDI.current().select(type).get()`), so behaviors can use `@Inject`. Java 17+ library, Maven, MIT. Not published to Maven Central.
+(`CDI.current().select(type).get()`), so behaviors can use `@Inject`. Java 17+ library, Maven, MIT. Published on Maven Central (`io.github.pcmnac:perilaku-cdi-provider`), released by tag (see CONTRIBUTING.md).
 Depends on `io.github.pcmnac:perilaku:0.2.0` (on Maven Central).
 
 ## Layout
@@ -13,7 +13,7 @@ Depends on `io.github.pcmnac:perilaku:0.2.0` (on Maven Central).
 - `src/main/java/.../cdi/PerilakuExtension.java` CDI extension: auto-registers `@BehaviorOf` classes, produces a `BehaviorRegistry` bean.
 
 ## Commands
-- Install `perilaku` first (JDK 17 or newer): `git clone https://github.com/pcmnac/perilaku.git && (cd perilaku && ./mvnw -B -ntp install)`
+- JDK 17 or newer; `perilaku` 0.2.0 comes from Maven Central.
 - `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
 - `./mvnw spotless:apply` format sources (google-java-format)
 
@@ -26,5 +26,5 @@ Depends on `io.github.pcmnac:perilaku:0.2.0` (on Maven Central).
 
 ## Do not
 - Loosen pins, skip the enforcer, Spotless or SpotBugs, or commit secrets.
-- Publish, tag or release from the workflows, or add deploy jobs.
+- Publish a release without the manual Publish step in the Central Portal, or add other deploy jobs.
 - Release this module before `perilaku`.

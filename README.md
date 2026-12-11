@@ -6,7 +6,8 @@ Perilaku creates behavior instances through an `InstanceProvider`; by default it
 This module registers `CdiInstanceProvider`, which asks the CDI container (`CDI.current().select(type).get()`) instead, so
 behavior implementations can use CDI injection (`@Inject`, producers, qualifiers) next to the `@Domain` field that perilaku fills in.
 
-> **Status: experiment.** Companion of an experimental library; no plans to publish it to Maven Central.
+> **Status: early release (0.x).** Companion of [`perilaku`](https://github.com/pcmnac/perilaku), on Maven Central since 0.2.0. The API may
+> still change before 1.0.
 
 [![CI](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml)
 
@@ -20,7 +21,7 @@ behavior implementations can use CDI injection (`@Inject`, producers, qualifiers
 
 ## Install
 
-No version has been published to Maven Central or any other registry. The coordinates are:
+On Maven Central:
 
 ```xml
 <dependency>
@@ -30,12 +31,11 @@ No version has been published to Maven Central or any other registry. The coordi
 </dependency>
 ```
 
-Until releases exist, install both projects into your local Maven repository, **`perilaku` first** (this module depends on it):
-
-```sh
-git clone https://github.com/pcmnac/perilaku.git && (cd perilaku && ./mvnw -B -ntp install)
-git clone https://github.com/pcmnac/perilaku-cdi-provider.git && (cd perilaku-cdi-provider && ./mvnw -B -ntp install)
+```groovy
+implementation 'io.github.pcmnac:perilaku-cdi-provider:0.2.0'
 ```
+
+`perilaku` comes in as a dependency. To build from source use the wrapper: `./mvnw -B -ntp verify`.
 
 ## Usage
 
@@ -94,7 +94,7 @@ receives and a normal-scoped bean is a shared proxy.
 ./mvnw -B -ntp verify
 ```
 
-This needs `perilaku` 0.2.0 in the local Maven repository (see Install). `verify` runs the enforcer rules, compiles with
+`verify` runs the enforcer rules, compiles with
 `-Xlint:all`, runs the JUnit 5 tests on a Weld SE container, checks formatting (Spotless with google-java-format) and runs
 SpotBugs. Format the sources with `./mvnw spotless:apply`.
 
