@@ -27,21 +27,11 @@ jobs:
             args: ''
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # perilaku 0.2.0 is not on Maven Central yet, so it is built from source and installed into the
-      # runner's local repository first. TODO(owner): once perilaku is on Maven Central, delete these steps
-      # (or point `ref` at the release tag until then).
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: pcmnac/perilaku
-          ref: main
-          path: perilaku-src
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - run: ./mvnw -B -ntp -DskipTests -Dspotless.check.skip=true -Dspotbugs.skip=true install
-        working-directory: perilaku-src
       # enforcer rules, compile, tests, jar, Spotless check and SpotBugs. The wrapper verifies the
       # Maven distribution and its own jar against the checksums in .mvn/wrapper/maven-wrapper.properties.
       - run: ./mvnw -B -ntp verify ${{ matrix.args }}

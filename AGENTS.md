@@ -2,7 +2,7 @@
 
 CDI-based `InstanceProvider` for `pcmnac/perilaku`: `CdiInstanceProvider` gets behavior instances from the CDI container
 (`CDI.current().select(type).get()`), so behaviors can use `@Inject`. Java 17+ library, Maven, MIT. Not published to Maven Central.
-Depends on `io.github.pcmnac:perilaku:0.2.0`, which is not published either.
+Depends on `io.github.pcmnac:perilaku:0.2.0` (on Maven Central).
 
 ## Layout
 - `src/main/java/io/github/pcmnac/perilaku/provider/CdiInstanceProvider.java` the whole provider.
@@ -22,7 +22,6 @@ Depends on `io.github.pcmnac:perilaku:0.2.0`, which is not published either.
   `maven-enforcer-plugin` fails the build on them, and on dependency convergence problems.
 - The Maven wrapper is pinned with `distributionSha256Sum` and `wrapperSha256Sum`; update them with the wrapper version.
 - The provider uses the `javax.enterprise` namespace (CDI 1.1+ containers). Do not move to `jakarta.*` without a new ADR.
-- CI checks out and installs `pcmnac/perilaku` from source first (see `ci.yml`); remove that once perilaku is on Maven Central.
 - GitHub Actions are pinned by full commit SHA with a `# vX.Y.Z` comment. Dependabot commits start with the `⬆️` prefix.
 
 ## Do not

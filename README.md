@@ -100,10 +100,8 @@ SpotBugs. Format the sources with `./mvnw spotless:apply`.
 
 ## Relation to perilaku and release order
 
-1. Merge and release `perilaku` 0.2.0 (nothing is published yet).
-2. Then release this module. Until `perilaku` is on Maven Central, CI here checks out `pcmnac/perilaku` at `main`,
-   installs it into the runner's local repository and builds against it; point that `ref` at the release tag once it
-   exists, and delete the extra steps once `perilaku` is on Maven Central.
+`perilaku` 0.2.0 is on Maven Central and this module builds against it there. Release `perilaku` first, then this module
+(see CONTRIBUTING.md).
 
 ## Supply-chain protections
 
@@ -113,9 +111,8 @@ SpotBugs. Format the sources with `./mvnw spotless:apply`.
   (`wrapperSha256Sum`).
 - The jar is built reproducibly (`project.build.outputTimestamp`).
 - CI pins every GitHub Action by commit SHA, runs with read-only permissions, and has CodeQL and dependency review on pull
-  requests. Dependabot (Maven and GitHub Actions, weekly, 3-day cooldown) proposes the updates; it cannot resolve the
-  unpublished `perilaku` coordinates, so expect it to skip that one until it is on Maven Central.
-- Nothing is published or deployed by the workflows.
+  requests. Dependabot (Maven and GitHub Actions, weekly, 3-day cooldown) proposes the updates.
+- The release workflow only runs on a version tag and uploads a signed bundle that a human must publish in the Central Portal.
 
 ## Documentation
 

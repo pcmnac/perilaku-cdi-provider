@@ -26,3 +26,11 @@ Short imperative subject. Dependabot uses the `⬆️` prefix for dependency bum
 Report vulnerabilities privately as described in [SECURITY.md](./SECURITY.md), not in public issues.
 
 See also [AGENTS.md](./AGENTS.md) and the decisions in [docs/adr](./docs/adr/README.md).
+
+## Releasing (maintainer)
+1. Set the final version in `pom.xml` (no `-SNAPSHOT`), update `CHANGELOG.md`, merge to `main`.
+2. Push a tag that equals the version: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The `release` workflow builds, signs and uploads the bundle to the Central Portal. It does not publish by itself.
+4. Review the deployment at https://central.sonatype.com/publishing/deployments and press **Publish**. A published version cannot be removed.
+
+Required secrets (environment `release`): `CENTRAL_USERNAME`, `CENTRAL_PASSWORD` (Central Portal user token), `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`.

@@ -1,6 +1,6 @@
 # 0003: CI builds perilaku from source and scans with CodeQL
 
-- Status: Accepted
+- Status: Superseded by 0009 (the build-from-source steps were removed once perilaku was on Maven Central)
 - Date: 2026-12-09
 
 ## Context
