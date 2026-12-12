@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use perilaku-cdi-provider, please cite it as below.
+title: perilaku-cdi-provider
+type: software
+abstract: CDI 4.1 extension and instance provider for perilaku.
+authors:
+  - family-names: Coutinho
+    given-names: Paulo
+repository-code: https://github.com/pcmnac/perilaku-cdi-provider
+url: https://pcmnac.github.io/perilaku/guides/cdi/
+license: MIT
+version: 0.2.0
+date-released: 2026-12-12
+keywords: [java, cdi, jakarta-ee, perilaku]

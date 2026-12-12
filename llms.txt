@@ -1,0 +1,16 @@
+# perilaku-cdi-provider
+
+> CDI 4.1 (`jakarta.enterprise`) extension and `InstanceProvider` for perilaku: behaviors are built by the CDI container, so they can use `@Inject`, producers and qualifiers. `@BehaviorOf` classes are registered automatically and a `BehaviorRegistry` bean is injectable. Java 17+, Maven Central `io.github.pcmnac:perilaku-cdi-provider`, MIT licensed.
+
+## Documentation
+
+- [CDI guide](https://pcmnac.github.io/perilaku/guides/cdi/): setup, injection, qualifiers, limits.
+- [README](https://raw.githubusercontent.com/pcmnac/perilaku-cdi-provider/main/README.md): install and requirements.
+- [AGENTS.md](https://raw.githubusercontent.com/pcmnac/perilaku-cdi-provider/main/AGENTS.md): layout, commands and rules for coding agents.
+- [perilaku documentation](https://pcmnac.github.io/perilaku/): the core library, with `llms-full.txt` for every page in one file.
+
+## Project
+
+- [Source](https://github.com/pcmnac/perilaku-cdi-provider)
+- [Maven Central](https://central.sonatype.com/artifact/io.github.pcmnac/perilaku-cdi-provider)
+- [Changelog](https://raw.githubusercontent.com/pcmnac/perilaku-cdi-provider/main/CHANGELOG.md)
