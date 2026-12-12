@@ -6,8 +6,7 @@ Perilaku creates behavior instances through an `InstanceProvider`; by default it
 This module registers `CdiInstanceProvider`, which asks the CDI container (`CDI.current().select(type).get()`) instead, so
 behavior implementations can use CDI injection (`@Inject`, producers, qualifiers) next to the `@Domain` field that perilaku fills in.
 
-> **Status: early release (0.x).** Companion of [`perilaku`](https://github.com/pcmnac/perilaku), on Maven Central since 0.2.0. The API may
-> still change before 1.0.
+> **Status: stable (1.0).** Companion of [`perilaku`](https://github.com/pcmnac/perilaku), on Maven Central. Follows [Semantic Versioning](https://semver.org/).
 
 [![CI](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.pcmnac/perilaku-cdi-provider)](https://central.sonatype.com/artifact/io.github.pcmnac/perilaku-cdi-provider)
@@ -17,7 +16,7 @@ behavior implementations can use CDI injection (`@Inject`, producers, qualifiers
 - Java 17 or newer.
 - A CDI 4.x container (`jakarta.enterprise` namespace); the test suite uses Weld SE 6.0.4. The old `javax.*` namespace
   (CDI 2.0 and earlier) is not supported since 0.2.0.
-- `perilaku` 0.2.0.
+- `perilaku` 1.0.0.
 - Maven is not needed: use the wrapper (`./mvnw`).
 
 ## Install
@@ -28,12 +27,12 @@ On Maven Central:
 <dependency>
   <groupId>io.github.pcmnac</groupId>
   <artifactId>perilaku-cdi-provider</artifactId>
-  <version>0.2.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
 ```groovy
-implementation 'io.github.pcmnac:perilaku-cdi-provider:0.2.0'
+implementation 'io.github.pcmnac:perilaku-cdi-provider:1.0.0'
 ```
 
 `perilaku` comes in as a dependency. To build from source use the wrapper: `./mvnw -B -ntp verify`.
@@ -101,7 +100,7 @@ SpotBugs. Format the sources with `./mvnw spotless:apply`.
 
 ## Relation to perilaku and release order
 
-`perilaku` 0.2.0 is on Maven Central and this module builds against it there. Release `perilaku` first, then this module
+`perilaku` 1.0.0 is on Maven Central and this module builds against it there. Release `perilaku` first, then this module
 (see CONTRIBUTING.md).
 
 ## Supply-chain protections

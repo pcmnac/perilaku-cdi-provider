@@ -2,7 +2,7 @@
 
 CDI-based `InstanceProvider` for `pcmnac/perilaku`: `CdiInstanceProvider` gets behavior instances from the CDI container
 (`CDI.current().select(type).get()`), so behaviors can use `@Inject`. Java 17+ library, Maven, MIT. Published on Maven Central (`io.github.pcmnac:perilaku-cdi-provider`), released by tag (see CONTRIBUTING.md).
-Depends on `io.github.pcmnac:perilaku:0.2.0` (on Maven Central).
+Depends on `io.github.pcmnac:perilaku:1.0.0` (on Maven Central).
 
 ## Layout
 - `src/main/java/io/github/pcmnac/perilaku/provider/CdiInstanceProvider.java` the whole provider.
@@ -13,7 +13,7 @@ Depends on `io.github.pcmnac:perilaku:0.2.0` (on Maven Central).
 - `src/main/java/.../cdi/PerilakuExtension.java` CDI extension: auto-registers `@BehaviorOf` classes, produces a `BehaviorRegistry` bean.
 
 ## Commands
-- JDK 17 or newer; `perilaku` 0.2.0 comes from Maven Central.
+- JDK 17 or newer; `perilaku` 1.0.0 comes from Maven Central.
 - `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
 - `./mvnw spotless:apply` format sources (google-java-format)
 

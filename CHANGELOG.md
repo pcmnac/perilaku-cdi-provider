@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/); versions follow [Semant
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-12
+
+First stable release; depends on `perilaku` 1.0.0 and follows Semantic Versioning.
+
 ## [0.2.0]
 
 ### Added
