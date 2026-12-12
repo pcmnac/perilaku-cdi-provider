@@ -9,6 +9,6 @@ authors:
 repository-code: https://github.com/pcmnac/perilaku-cdi-provider
 url: https://pcmnac.github.io/perilaku/guides/cdi/
 license: MIT
-version: 0.2.0
+version: 1.0.0
 date-released: 2026-12-12
 keywords: [java, cdi, jakarta-ee, perilaku]
