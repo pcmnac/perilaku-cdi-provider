@@ -14,7 +14,7 @@ Depends on `io.github.pcmnac:perilaku:1.0.0` (on Maven Central).
 
 ## Commands
 - JDK 17 or newer; `perilaku` 1.0.0 comes from Maven Central.
-- `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, jar, Spotless check, SpotBugs (what CI runs)
+- `./mvnw -B -ntp verify` enforcer rules, compile with `-Xlint:all`, tests, JaCoCo coverage gate, jar, Spotless check, SpotBugs (what CI runs)
 - `./mvnw spotless:apply` format sources (google-java-format)
 
 ## Conventions
