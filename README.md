@@ -10,6 +10,8 @@ behavior implementations can use CDI injection (`@Inject`, producers, qualifiers
 
 [![CI](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/perilaku-cdi-provider/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.pcmnac/perilaku-cdi-provider)](https://central.sonatype.com/artifact/io.github.pcmnac/perilaku-cdi-provider)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/pcmnac/perilaku-cdi-provider/badge)](https://scorecard.dev/viewer/?uri=github.com/pcmnac/perilaku-cdi-provider)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18096/badge)](https://www.bestpractices.dev/projects/18096)
 
 ## Requirements
 
